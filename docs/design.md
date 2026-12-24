@@ -32,7 +32,7 @@ depend on one company's data or tools.
 |---|---|
 | Proof is a gate, not a score | If it is one of three factors multiplied together, an unprovable angle (5×1×5=25) beats a provable one (4×5×1=20) |
 | Only customers at least 60 days old count towards payback, against spend from the same period | Recent customers have not had time to earn their margin |
-| A verdict needs evidence, not a threshold | "Pause at 3× target cost" kills about 1 in 5 ads that are exactly on target |
+| A verdict needs evidence, not a threshold | A fixed rule such as "pause at 3× target cost" stops about 1 in 8 ads that are on target (measured below) |
 | Ideas that spread by word of mouth can be marked `trackable: no` | They never get "stop", because the ID gets lost when people share |
 | Customer IDs are hashed on import | The folder may end up in git |
 | One export covers one platform for its dates, and replaces what was there | Importing twice, or after renaming ads, cannot double-count |
@@ -41,13 +41,28 @@ depend on one company's data or tools.
 
 Let `S` be spend and `m_1..m_n` the 60-day margins of the customers an idea brought in. Margins vary, so
 the customer count is adjusted: `m = Σm²/Σm` is the effective value of one customer (the larger of the
-idea's own and the all-customer figure), `x = Σm/m` the effective number observed and `b = S/m` the number
-needed to break even. Both tails come from the Poisson distribution, extended to non-whole numbers.
+idea's own and the all-customer figure), `x = Σm/m` the effective number seen and `b = S/m` the number
+needed to break even. `src/idea_ledger/stats.py` turns `x` and `b` into evidence that the idea is better or
+worse than break-even.
+
+People open this report every week, and an ordinary "under 10% likely" test stops far more good ideas when it
+is repeated. The evidence used here (a mixture likelihood ratio) keeps its error rate over any number of looks.
+The adjustment for uneven margins is an approximation. `docs/simulate.py` measures the result:
+
+| True cost of a customer | Fixed rule | Repeated 10% test | idea-ledger |
+|---|---:|---:|---:|
+| On target (stopping is a mistake) | 13% | 25% | 5% |
+| 2× target | 74% | 96% | 70% |
+| 3× target | 96% | 100% | 96% |
+
+Share of ads stopped within 12 weekly looks, spending twice the target cost a week. The fixed rule is "pause at
+3× the target with no signups, or whenever the cost is above twice the target". The price of fewer mistakes is
+patience: an ad at 3× the target spends about 10 times the target before it is stopped, against 7 with the fixed rule.
 
 | Verdict | When |
 |---|---|
-| `keep` | So many customers would be under 10% likely if the idea only broke even |
-| `stop` | So few customers would be under 10% likely if the idea broke even, or were at target cost |
+| `keep` | Strong evidence that the idea does better than break even |
+| `stop` | Strong evidence that it does worse than break even, or that a customer costs more than `target_cost` |
 | `check` | Paid back before but recent cost is above target; or it looks like a stop but is marked untrackable |
 | `wait` | Neither is clear yet |
 | `no-spend` | Nothing was spent, so there is no payback to compute |

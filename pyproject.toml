@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "idea-ledger"
+description = "Give every campaign idea one ID, and follow it from ad spend to customers to payback."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dynamic = ["version"]
+keywords = ["marketing", "attribution", "payback", "claude-code", "utm"]
+
+[project.scripts]
+idea-ledger = "idea_ledger.cli:main"
+
+[tool.hatch.version]
+path = "src/idea_ledger/__init__.py"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
