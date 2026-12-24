@@ -23,13 +23,13 @@ def run(tmp_path, capsys):
 
 def test_from_idea_to_active(run, tmp_path):
     run("init", "--prefix", "pl")
-    assert "PL001 saved" in run("new", "dinner", "--quote", "I say: \"no\"\nagain", "--angle", "a", "--audience", "b", "--offer", "c", "--alias", "DINNER20")
+    assert "PL001 saved" in run("new", "side view", "--quote", "I say: \"no\"\nagain", "--angle", "a", "--audience", "b", "--offer", "c", "--alias", "SIDE20")
     assert "Fill in proof" in run("activate", "PL001", ok=False)
     path = tmp_path / "ledger" / "ideas" / "PL001.md"
     path.write_text(path.read_text().replace("proof:", "proof: a call"))
     run("activate", "pl001")
     assert Ledger(tmp_path).idea("PL001").quote == 'I say: "no" again'
-    assert "already belongs to PL001" in run("new", "x", "--alias", "dinner20", ok=False)
+    assert "already belongs to PL001" in run("new", "x", "--alias", "side20", ok=False)
     run("stop", "PL001", "--learned", "too dear")
     assert "stopped" in run("list")
 
@@ -68,6 +68,7 @@ def test_demo_shows_every_kind_of_verdict(shop):
     assert verdicts == {"BL001": "keep", "BL002": "stop", "BL003": "stop", "BL004": "wait", "BL005": "check", "BL006": "check"}
 
 
+# Same headings as the template in coreyhaines31/marketingskills (MIT), so that sync is tested on the real layout.
 CONTEXT = """# Product Marketing Context
 
 **Document version:** v3

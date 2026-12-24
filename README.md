@@ -35,16 +35,16 @@ pip install git+https://github.com/chuang6873/idea-ledger
 ## Use it
 
 ```bash
-idea-ledger init --prefix PL --target-cost 50
+idea-ledger init --prefix BL --target-cost 30
 
 # 1. Write the idea down. It cannot go live without proof.
-idea-ledger new "dinner calls" --quote "I take calls during dinner" --audience "Plumbers with a few vans" \
-  --angle "Get your evenings back" --proof "Recording of a real call" --offer "One number, free for a week" \
-  --often 5 --new 5 --alias DINNER20
-idea-ledger activate PL001
+idea-ledger new "seen from the side" --quote "Cars pull out because they never see me from the side" --audience "People who ride to work" \
+  --angle "Be seen from the side" --proof "Photos from 50 m, with and without" --offer "Two lights, 30 days to return" \
+  --often 5 --new 5 --alias SIDE20
+idea-ledger activate BL001
 
 # 2. Put its ID in every link and ad name.
-idea-ledger link PL001 --url https://example.com/dinner --channel meta --variant video-v1
+idea-ledger link BL001 --url https://example.com/side --channel meta --variant video-v1
 
 # 3. Each week, add fresh exports and read the report.
 idea-ledger import spend meta.csv --platform meta

@@ -35,16 +35,16 @@ pip install git+https://github.com/chuang6873/idea-ledger
 ## 使用
 
 ```bash
-idea-ledger init --prefix PL --target-cost 50
+idea-ledger init --prefix BL --target-cost 30
 
 # 1. 寫下想法。沒有證據就不能啟用。
-idea-ledger new "dinner calls" --quote "我連吃晚餐都在接電話" --audience "有幾台車的水電行" \
-  --angle "把晚上還給你" --proof "真實通話錄音" --offer "一個號碼，免費試用一週" \
-  --often 5 --new 5 --alias DINNER20
-idea-ledger activate PL001
+idea-ledger new "seen from the side" --quote "車子從旁邊開出來，根本沒看到我" --audience "騎車通勤的人" \
+  --angle "側面也看得見" --proof "50 公尺外，有燈與沒燈的對照照片" --offer "一組兩顆，30 天內可退" \
+  --often 5 --new 5 --alias SIDE20
+idea-ledger activate BL001
 
 # 2. 每個連結和廣告名稱都帶上 ID。
-idea-ledger link PL001 --url https://example.com/dinner --channel meta --variant video-v1
+idea-ledger link BL001 --url https://example.com/side --channel meta --variant video-v1
 
 # 3. 每週匯入新資料，看報告。
 idea-ledger import spend meta.csv --platform meta

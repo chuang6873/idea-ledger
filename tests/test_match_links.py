@@ -7,11 +7,11 @@ from idea_ledger.links import link
 from idea_ledger.match import UNKNOWN, Matcher
 from idea_ledger.store import Idea
 
-IDEAS = {"PL001": Idea("PL001", "dinner calls", aliases=["DINNER20"]), "PL014": Idea("PL014", "晚餐電話")}
+IDEAS = {"PL001": Idea("PL001", "side view", aliases=["SIDE20"]), "PL014": Idea("PL014", "側面可見")}
 
 
 @pytest.mark.parametrize("text,idea", [
-    ("PL014_dinner_video_v2", "PL014"), ("meta|sales|pl14-dinner|202610", "PL014"), ("dinner20", "PL001"),
+    ("PL014_side_video_v2", "PL014"), ("meta|sales|pl14-side|202610", "PL014"), ("side20", "PL001"),
     ("pl001%5Fvideo", "PL001"), ("XPL0145", None), ("PL0145", UNKNOWN), ("pl001 vs pl014", UNKNOWN), ("", None), ("summer sale", None),
 ])
 def test_finding_an_idea(text, idea):
@@ -26,7 +26,7 @@ def test_unregistered_ids_are_reported():
 
 def test_code_wins_over_campaign_and_url_is_the_last_resort():
     m = Matcher(IDEAS, "PL")
-    row = dict(idea_hint="", code="DINNER20", campaign="pl014", content="", url="")
+    row = dict(idea_hint="", code="SIDE20", campaign="pl014", content="", url="")
     assert m.order(row) == "PL001"
     assert m.order({**row, "code": "WELCOME", "campaign": "", "url": "/x?utm_campaign=pl014_y"}) == "PL014"
 
@@ -35,8 +35,8 @@ def test_link_round_trips_and_keeps_existing_query():
     made = link(IDEAS["PL001"], "https://shop.com/p?size=L&utm_source=old#top", "meta", "Video V2")
     parts = urlsplit(made["url"])
     query = parse_qs(parts.query)
-    assert query == {"size": ["L"], "utm_source": ["facebook"], "utm_medium": ["paid-social"], "utm_campaign": ["pl001_dinner-calls"], "utm_content": ["video-v2"]}
-    assert parts.fragment == "top" and made["ad_name"] == "pl001_dinner-calls_video-v2"
+    assert query == {"size": ["L"], "utm_source": ["facebook"], "utm_medium": ["paid-social"], "utm_campaign": ["pl001_side-view"], "utm_content": ["video-v2"]}
+    assert parts.fragment == "top" and made["ad_name"] == "pl001_side-view_video-v2"
     assert Matcher(IDEAS, "PL").text(made["ad_name"]) == "PL001"
 
 

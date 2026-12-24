@@ -6,8 +6,8 @@ from idea_ledger.store import Idea, Ledger
 @pytest.fixture
 def ledger(tmp_path):
     ledger = Ledger.create(tmp_path, prefix="PL", target_cost=50)
-    for n, name in ((1, "dinner calls"), (2, "cheaper than staff")):
-        ledger.save(Idea(f"PL00{n}", name, "active", "q", "plumbers", f"angle {n}", "p", "o"))
+    for n, name in ((1, "side view"), (2, "cheaper than a taxi")):
+        ledger.save(Idea(f"PL00{n}", name, "active", "q", "commuters", f"angle {n}", "p", "o"))
     return ledger
 
 

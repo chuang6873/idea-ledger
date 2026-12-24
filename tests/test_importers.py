@@ -62,12 +62,12 @@ SHOPIFY = "Name,Email,Financial Status,Currency,Subtotal,Total,Discount Code,Ref
 def test_shopify_export(ledger, write):
     ledger.config["margin_rate"] = 0.5
     text = import_orders(ledger, write(SHOPIFY
-        + "#1,Ann@x.com,paid,USD,100.00,110.00,DINNER,20.00,2026-10-01 09:00:00 -0500,Lamp,\n"
+        + "#1,Ann@x.com,paid,USD,100.00,110.00,SIDE20,20.00,2026-10-01 09:00:00 -0500,Lamp,\n"
         + "#1,Ann@x.com,,,,,,,2026-10-01 09:00:00 -0500,Bulb,\n"
         + "#2,ann@x.com ,paid,USD,50.00,55.00,,0.00,2026-10-05 09:00:00 -0500,Bulb,\n"
         + "#3,bo@x.com,voided,USD,50.00,55.00,,0.00,2026-10-05 09:00:00 -0500,Bulb,\n"))
     a, b = ledger.orders()
-    assert (a["revenue"], a["code"], b["revenue"]) == (80, "DINNER", 50)
+    assert (a["revenue"], a["code"], b["revenue"]) == (80, "SIDE20", 50)
     assert a["customer"] == b["customer"]
     assert "1 cancelled" in text
     assert "ann" not in (ledger.root / "data" / "orders.csv").read_text().lower()
