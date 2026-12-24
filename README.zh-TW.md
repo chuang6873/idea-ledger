@@ -26,10 +26,10 @@ $ idea-ledger demo
 
 ## 安裝
 
-需要 Python 3.10 以上。下載這個 repo，在資料夾裡執行：
+需要 Python 3.10 以上和 git。
 
 ```bash
-pip install .
+pip install git+https://github.com/chuang6873/idea-ledger
 ```
 
 ## 使用
